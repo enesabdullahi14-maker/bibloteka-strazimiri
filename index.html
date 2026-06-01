@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteka Strazimiri | Qyteti i Librave</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Biblioteka Strazimiri">
+      <span class="brand-mark">S</span>
+      <span>
+        <strong>Biblioteka Strazimiri</strong>
+        <small>Arkiv modern i dijes</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Navigimi kryesor">
+      <a href="#katalogu">Katalogu</a>
+      <a href="#sherbime">Sherbime</a>
+      <a href="#evente">Evente</a>
+      <a href="#studim">Rezervo</a>
+      <a href="#dashboard">Paneli</a>
+    </nav>
+    <button class="icon-btn menu-toggle" type="button" aria-label="Hap menune">☰</button>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-media" role="img" aria-label="Biblioteke moderne me rafte librash dhe hapesira leximi"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Biblioteke hibride, klub kulture, laborator dijesh</p>
+        <h1>Biblioteka Strazimiri</h1>
+        <p class="lead">Nje website i plote per nje biblioteke moderne: katalog inteligjent, rezervime librash, dhoma studimi, evente, membership, analytics dhe pervoje dixhitale leximi.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#katalogu">Eksploro katalogun</a>
+          <a class="btn ghost" href="#studim">Rezervo nje tavoline</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Statistika te shpejta">
+        <div><strong id="heroBooks">0</strong><span>tituj aktiv</span></div>
+        <div><strong>24/7</strong><span>akses dixhital</span></div>
+        <div><strong id="heroSeats">0</strong><span>vende sot</span></div>
+      </aside>
+    </section>
+
+    <section class="quick-strip" aria-label="Veprime te shpejta">
+      <button data-jump="katalogu">⌕ Kerko liber</button>
+      <button data-jump="evente">◷ Shiko evente</button>
+      <button data-jump="studim">▦ Rezervo salle</button>
+      <button data-open="memberModal">✦ Anetaresohu</button>
+    </section>
+
+    <section class="section split" id="sherbime">
+      <div>
+        <p class="eyebrow">Ekosistem bibliotekar</p>
+        <h2>Sherbime te ndertuara per lexues, studente dhe komunitet.</h2>
+      </div>
+      <div class="service-grid">
+        <article>
+          <span>01</span>
+          <h3>Katalog live</h3>
+          <p>Filtra sipas zhanrit, statusit, gjuhes, vleresimit dhe kerkim me fjale kyce.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Rezervime</h3>
+          <p>Mbaj libra, zgjidh daten e marrjes dhe gjurmo listen tende personale.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Dhoma studimi</h3>
+          <p>Zgjidh zone te qete, laborator grupi ose studio multimedia me orare.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>Panel drejtimi</h3>
+          <p>Matje per titujt popullore, kthimet, rezervimet dhe eventet me pjesemarrje.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section catalog-section" id="katalogu">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Katalogu kuratorial</p>
+          <h2>Zgjidh librin e radhes.</h2>
+        </div>
+        <button class="btn compact" id="clearLibrary">Pastro zgjedhjet</button>
+      </div>
+
+      <div class="toolbar" aria-label="Filtra katalogu">
+        <label class="searchbox">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Kerko autor, titull, ISBN ose tag...">
+        </label>
+        <select id="genreFilter" aria-label="Filtro sipas zhanrit">
+          <option value="all">Te gjitha zhanret</option>
+        </select>
+        <select id="statusFilter" aria-label="Filtro sipas statusit">
+          <option value="all">Cdo status</option>
+          <option value="I lire">I lire</option>
+          <option value="Rezervuar">Rezervuar</option>
+          <option value="Vetem dixhital">Vetem dixhital</option>
+        </select>
+        <select id="sortBooks" aria-label="Rendit librat">
+          <option value="rating">Me te vleresuar</option>
+          <option value="year">Me te rinj</option>
+          <option value="title">A-Z</option>
+        </select>
+      </div>
+
+      <div class="catalog-layout">
+        <div class="book-grid" id="bookGrid" aria-live="polite"></div>
+        <aside class="selection-panel">
+          <h3>Rezervimet e mia</h3>
+          <div id="reservationList" class="mini-list"></div>
+          <button class="btn primary full" id="checkoutBtn">Konfirmo rezervimin</button>
+          <h3>Rekomandim inteligjent</h3>
+          <p id="smartPick" class="smart-pick">Zgjidh nje liber per te marre nje sugjerim.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section reader-section">
+      <div class="reader-cover"></div>
+      <div>
+        <p class="eyebrow">Lexim dixhital</p>
+        <h2>Reader demo me shenime, font, kontrast dhe progres.</h2>
+        <p>Kjo zone simulon nje portal dixhital ku lexuesi mund te hape fragmente, te ndryshoje pamjen dhe te ruaje shenime per librin.</p>
+        <div class="reader-controls">
+          <button class="icon-btn" id="fontMinus" aria-label="Zvogelo fontin">A-</button>
+          <button class="icon-btn" id="fontPlus" aria-label="Zmadho fontin">A+</button>
+          <button class="icon-btn" id="contrastToggle" aria-label="Ndrysho kontrastin">◐</button>
+        </div>
+        <div class="reader" id="readerText">
+          <p>"Ne cdo raft ka nje porte te fshehte. Lexuesi nuk hyn ne biblioteke per te ikur nga bota, por per ta pare ate me me shume drite."</p>
+        </div>
+        <textarea id="readerNote" placeholder="Shenimi im per kete fragment..."></textarea>
+      </div>
+    </section>
+
+    <section class="section" id="evente">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Kalendari kulturor</p>
+          <h2>Evente, klube leximi dhe masterclass.</h2>
+        </div>
+        <button class="btn compact" data-open="eventModal">Propozo event</button>
+      </div>
+      <div class="event-timeline" id="eventTimeline"></div>
+    </section>
+
+    <section class="section booking" id="studim">
+      <div>
+        <p class="eyebrow">Rezervim ambienti</p>
+        <h2>Gjej vendin ideal per sot.</h2>
+        <p>Disponueshmeria perditesohet ne panel dhe ruhet ne browser per demonstrim.</p>
+      </div>
+      <form class="booking-form" id="bookingForm">
+        <label>Emri
+          <input required name="name" placeholder="p.sh. Enes Abdullahi">
+        </label>
+        <label>Ambienti
+          <select name="room">
+            <option>Salla e heshtur</option>
+            <option>Studio multimedia</option>
+            <option>Laboratori i grupit</option>
+            <option>Arkivi i rralle</option>
+          </select>
+        </label>
+        <label>Data
+          <input required name="date" type="date">
+        </label>
+        <label>Ora
+          <input required name="time" type="time">
+        </label>
+        <button class="btn primary" type="submit">Rezervo ambientin</button>
+      </form>
+    </section>
+
+    <section class="section dashboard" id="dashboard">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Panel menaxhimi</p>
+          <h2>Gjendja e bibliotekes.</h2>
+        </div>
+        <button class="btn compact" id="exportBtn">Eksporto raport</button>
+      </div>
+      <div class="metric-grid">
+        <article><span>Rezervime</span><strong id="metricReservations">0</strong></article>
+        <article><span>Favorit</span><strong id="metricFavorites">0</strong></article>
+        <article><span>Evente aktive</span><strong id="metricEvents">0</strong></article>
+        <article><span>Kapacitet sot</span><strong id="metricCapacity">0%</strong></article>
+      </div>
+      <div class="admin-grid">
+        <div>
+          <h3>Aktivitetet e fundit</h3>
+          <div id="activityFeed" class="feed"></div>
+        </div>
+        <div>
+          <h3>Harta e kateve</h3>
+          <div class="floor-map" aria-label="Harte simbolike e bibliotekes">
+            <button data-zone="Arkiv">Arkiv</button>
+            <button data-zone="Lexim">Lexim</button>
+            <button data-zone="Femije">Femije</button>
+            <button data-zone="Media">Media</button>
+            <button data-zone="Kafe">Kafe</button>
+          </div>
+          <p id="zoneInfo" class="zone-info">Zgjidh nje zone per detaje.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section newsletter">
+      <div>
+        <p class="eyebrow">Komuniteti Strazimiri</p>
+        <h2>Merr listen mujore te librave, eventeve dhe titujve te rinj.</h2>
+      </div>
+      <form id="newsletterForm" class="newsletter-form">
+        <input required type="email" placeholder="email@example.com">
+        <button class="btn primary" type="submit">Regjistrohu</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="modal" id="memberModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="memberTitle">
+      <button class="icon-btn close-modal" type="button" aria-label="Mbyll">×</button>
+      <h2 id="memberTitle">Anetaresim Premium</h2>
+      <p>Perfshin 10 rezervime ne muaj, akses ne arkiv dixhital, priority seating dhe ftesa private per evente.</p>
+      <form id="memberForm">
+        <input required placeholder="Emri i plote">
+        <input required type="email" placeholder="Email">
+        <select>
+          <option>Student</option>
+          <option>Familjar</option>
+          <option>Premium</option>
+        </select>
+        <button class="btn primary full" type="submit">Aktivizo anetaresimin</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="eventModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
+      <button class="icon-btn close-modal" type="button" aria-label="Mbyll">×</button>
+      <h2 id="eventTitle">Propozo nje event</h2>
+      <form id="eventForm">
+        <input required name="title" placeholder="Titulli i eventit">
+        <input required name="date" type="date">
+        <textarea required name="description" placeholder="Pershkrim i shkurter"></textarea>
+        <button class="btn primary full" type="submit">Shto ne kalendar</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
